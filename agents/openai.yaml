@@ -1,0 +1,5 @@
+interface:
+  display_name: "RunningHub 商品替换"
+  short_description: "按 SKU/SPU 与人工视觉分析批量替换服饰产品"
+  default_prompt: "Use $runninghub-product-replacer to replace specified apparel products in SKU images with RunningHub."
+
