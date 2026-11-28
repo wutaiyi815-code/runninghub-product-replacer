@@ -1,4 +1,26 @@
-# RunningHub Product Replacer
+# runninghub-product-replacer
+
+版本 **2026.11.28** · 发布日期 2026-11-28 · 入口 [SKILL.md](SKILL.md)
+
+## 用途
+
+把指定服装换到 SKU 模特图上。可接在 Eagle 场景图搬运后，也可用其他来源准备好的模特图与商品图。
+
+## 在 Codex 中调用
+
+将仓库中的 Skill 文件夹放入 Codex 的 skills 目录，确认入口为 `SKILL.md`。在新对话中复制下面的指令并替换占位内容。
+
+```text
+使用 $runninghub-product-replacer。处理「SKU 根目录」，产品资料用「含 SPU数据 的 Excel」。以 SKU 根图作图 1、`上身` 平铺图作图 2，用「RunningHub 模型」。
+```
+
+## 输入与交付
+
+目标根目录须有以完整 SKU 命名的直接子目录。图 1 来自 SKU 根目录，图 2 来自 `上身` 或显式参考目录；Excel `SPU数据` 须匹配 SPU 和产品类目。SKU 根目录可放 `prompt.txt` 补充要求。
+
+Python、openpyxl、Pillow、requests；通过 `RUNNINGHUB_API_KEY` 提供凭据。保存结果、逐图英文提示词、任务记录和质检结果。
+
+## 详细说明
 
 按 SKU 批量把模特图中的服装替换为产品参考图，并以 Excel 中的 SPU 类目为产品身份依据。流程包含任务盘点、提示词人工审核、RunningHub 异步生成、任务 ID 断点恢复、成图质检及一次定向质量重试。
 
@@ -10,7 +32,7 @@
 | 类型 | Codex Skill / Python 批处理工作流 |
 | 源目录创建时间 | 2026-09-16 |
 | 公开版本 | `2026.10.09` |
-| 发布日期 | 2026-10-09 |
+| 发布日期 | `2026.11.28` |
 | 当前状态 | 可用；付费生成前要求人工确认清单和提示词 |
 
 入口文件是 `SKILL.md`；命令行辅助程序是 `scripts/runninghub_product_replace.py`。
@@ -97,4 +119,3 @@ python scripts/runninghub_product_replace.py run --manifest "<替换任务.json>
 - 运行日志、提示词记录、拒绝原因及 `弃用` 文件。
 
 完整操作规则见 `SKILL.md`、`references/workflow.md` 和 `references/runninghub-api.md`。
-

@@ -22,20 +22,10 @@ def main() -> int:
     assert without_context == expected
     assert "clean" not in without_context.lower()
 
-    instruction = "Avoid image noise."
-    with_instruction = MODULE.compose_product_prompt(
-        product,
-        "sweater",
-        [instruction],
-    )
-    expected_with_instruction = (
-        "Dress the model from Image 1 in the loose-fitting sweater shown in Image 2. "
-        "Accurately replicate the fit and drape of the sweater as seen in Image 2, "
-        "allowing the model's physique to be altered to match that look. "
-        "Avoid image noise."
-    )
-    assert with_instruction == expected_with_instruction
-    assert with_instruction.count(product) == 1
+    context = "Avoid image noise."
+    with_context = MODULE.compose_product_prompt(product, "sweater", [context])
+    assert with_context == expected.replace("drape of the loose-fitting sweater", "drape of the sweater") + " " + context
+    assert with_context.count(product) == 1
 
     braced = MODULE.compose_product_prompt("{loose-fitting sweater}")
     assert braced == expected
